@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تصميم مقترح: 4 تعديلات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E7E1D3;font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:#08251F;padding:18px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#6B7A75;font-size:13px;margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.blk{width:360px}
+.blk h2{font-size:16px;margin:0 0 4px}
+.blk p.d{font-size:12.5px;color:#4F5E59;margin:0 0 10px;line-height:1.7}
+.ph{width:360px;height:700px;background:#FAF7F0;border:9px solid #111;border-radius:34px;overflow:hidden;position:relative}
+.top{background:#C9A24B;color:#08251F;font-size:10px;text-align:center;padding:2px}
+.dim{position:absolute;inset:0;background:#0007}
+.sheet{position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:22px 22px 0 0;padding:16px}
+.sheet h3{margin:0 0 6px;font-size:17px}
+.note{font-size:11.5px;color:#6B7A75;line-height:1.6;margin:0 0 10px}
+.seg{display:flex;gap:8px;margin:2px 0 10px}
+.seg div{flex:1;border:1.5px solid #E6E0D2;border-radius:14px;padding:8px 8px;font-size:12px;line-height:1.4;background:#fff}
+.seg div b{display:block;font-size:13.5px}
+.seg .on{border-color:#0F3B30;background:#EEF5F1}
+.seg div small{color:#6B7A75}
+.ta{border:1.5px solid #C9A24B;border-radius:14px;height:86px;padding:10px;color:#9AA39F;font-size:13px}
+.btn{background:#0B2A22;color:#fff;text-align:center;border-radius:14px;padding:12px;font-weight:800;margin-top:10px}
+.prev{font-size:11px;color:#6B7A75;margin-top:6px}
+.prev span{background:#F6F1E6;border-radius:8px;padding:2px 6px;color:#08251F}
+.ch{margin:12px;background:#fff;border:1px solid #E6E0D2;border-radius:16px;padding:12px;font-size:13px;line-height:1.7}
+.ch b{font-size:14px}
+/* card */
+.card{margin:10px 10px 0;background:#fff;border:1px solid #E9DCB8;border-radius:18px;padding:9px;box-shadow:0 3px 10px #7A633118}
+.ct{display:flex;gap:9px}
+.pic{width:112px;min-height:160px;border-radius:14px;border:1.6px solid #2E7D5B;padding:2px;flex:none}
+.pic>div{background:#0F3B30;border-radius:11px;height:100%;color:#F6EBD0;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;line-height:1.5;position:relative}
+.inf{flex:1;font-size:12px;color:#6B7A75}
+.nm{display:flex;align-items:center;gap:4px;color:#08251F;font-weight:900;font-size:17px}
+.nm small{font-weight:600;color:#6B7A75;font-size:15px}
+.ver{color:#C9A24B;font-size:14px}
+.heart{margin-inline-start:auto;width:30px;height:30px;border:1px solid #D99;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C66;font-size:14px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.chips span{white-space:nowrap;border:1px solid #E6E0D2;border-radius:99px;padding:1px 6px;font-size:10.5px;color:#08251F;font-weight:700}
+.live{display:inline-flex;align-items:center;gap:6px;background:#E5F3EC;color:#1E7A52;border:1px solid #9FD2B8;border-radius:99px;padding:3px 10px 3px 9px;font-weight:900;font-size:12.5px;margin-top:4px}
+.live i{width:9px;height:9px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 3px #22A06B33}
+.dash{border-top:1px dashed #D9CDB0;margin:8px 0 5px}
+.tabs span{white-space:nowrap;background:#F6F1E6;border-radius:99px;padding:2px 7px;font-size:10.5px;font-weight:800;color:#08251F;margin-inline-end:3px}
+.acts{display:flex;gap:8px;margin-top:9px}
+.acts div{border-radius:13px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.med{flex:5;background:linear-gradient(90deg,#E9D3A0,#C9A24B)}
+.chat{flex:4;background:linear-gradient(90deg,#1B5B49,#0F3B30);color:#F6EBD0}
+.onpic{position:absolute;top:6px;right:6px;left:6px;background:#22A06B;color:#fff;border-radius:99px;font-size:10.5px;font-weight:900;padding:2px 0}
+/* home */
+.hdr{background:linear-gradient(#0F3B30,#08251F);color:#F6EBD0;padding:12px 14px;border-radius:0 0 22px 22px;font-size:13px}
+.hdr b{font-size:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:14px 14px 8px}
+.sec b{font-size:16px;border-inline-start:4px solid #C9A24B;padding-inline-start:7px}
+.sec a{font-size:12px;color:#B0824F;font-weight:800}
+.stories{display:flex;gap:12px;padding:0 14px}
+.st{text-align:center;font-size:10px;color:#4F5E59}
+.st div{width:54px;height:54px;border-radius:50%;border:2.5px solid #C9A24B;background:#0F3B30;color:#F6EBD0;display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:3px}
+.st .add{background:#fff;border-style:dashed;color:#0F3B30;font-size:22px}
+.q{margin:10px 14px;background:#0B2A22;color:#F6EBD0;border-radius:16px;padding:12px}
+.q small{color:#C9A24B;font-weight:800}
+.q b{display:block;font-size:15px;margin:4px 0 8px}
+.q span{display:inline-block;border:1px solid #C9A24B;border-radius:10px;padding:3px 14px;font-size:12px;color:#E9D3A0}
+.post{margin:0 14px 8px;background:#fff;border:1px solid #E6E0D2;border-radius:14px;padding:10px;font-size:12px;line-height:1.6}
+.post .who{display:flex;gap:7px;align-items:center;font-weight:800;font-size:12.5px}
+.post .who i{width:26px;height:26px;border-radius:50%;background:#0F3B30;display:inline-block}
+.post .who small{color:#6B7A75;font-weight:400}
+.post .re{color:#6B7A75;font-size:11px;margin-top:4px}
+.open{margin:4px 14px;text-align:center;border:1.5px solid #0F3B30;border-radius:13px;padding:9px;font-weight:900;font-size:13px}
+.nav{position:absolute;bottom:0;left:0;right:0;height:72px;background:#0B2A22;border-radius:22px 22px 0 0;display:flex;justify-content:space-around;align-items:center;color:#CFC6B0;font-size:10.5px}
+.nav div{text-align:center;width:60px}
+.nav div span{display:block;font-size:19px}
+.nav .act{color:#E9D3A0;font-weight:800}
+.nav .ctr span{width:52px;height:52px;margin:-26px auto 2px;border-radius:50%;background:radial-gradient(#E9D3A0,#B0824F);display:flex;align-items:center;justify-content:center;border:3px solid #0B2A22;font-size:22px}
+.new{outline:2.5px dashed #E07A5F;outline-offset:3px;border-radius:12px}
+.tag{display:inline-block;background:#E07A5F;color:#fff;border-radius:6px;font-size:10px;padding:1px 6px;font-weight:800;margin-inline-start:4px}
+.mapbg{position:absolute;top:16px;left:0;right:0;bottom:72px;background:linear-gradient(135deg,#DCE7DF,#EEF1E6);}
+.pin{position:absolute;width:34px;height:34px;border-radius:50%;background:#0F3B30;border:3px solid #C9A24B}
+.maphdr{position:absolute;top:30px;left:12px;right:12px;background:#fff;border-radius:14px;padding:9px 12px;font-weight:900;box-shadow:0 3px 10px #0002;font-size:14px}
+.maphdr small{display:block;font-weight:400;color:#6B7A75;font-size:11.5px}
+.legend{font-size:12px;color:#4F5E59;line-height:1.8;background:#fff;border-radius:14px;padding:12px 14px;margin-top:18px}
+</style></head>
+<body>
+<h1>تصميم مقترح: 4 تعديلات (قبل التنفيذ)</h1>
+<p class="sub">بيانات وهمية. اللي عليه إطار برتقالي متقطع هو الجديد.</p>
+<div class="row">
+
+<!-- 1) السؤال اللطيف -->
+<div class="blk">
+<h2>١. «سؤال لطيف»: مجهول ولا باسمي؟</h2>
+<p class="d">قبل «ابعت السؤال» السائل يختار. الافتراضي «كمجهول» زي دلوقتي. الملاحظة اللي فوق بتتغير على حسب الاختيار، وتحت الزرار بيظهر شكل الرد تحت الفصل.</p>
+<div class="ph"><div class="top">وضع تجريبي — بيانات وهمية للعرض فقط</div>
+<div class="ch"><b>طفولتي وبيت أهلي</b><br>اتربيت في بيت دافي وسط أخواتي، ماما كانت صاحبتي قبل ما تكون أمي…</div>
+<div class="dim"></div>
+<div class="sheet">
+<h3>سؤال لطيف · طفولتي وبيت أهلي</h3>
+<p class="note">السؤال بيوصل لصاحبة القصة بس، وهي تختار ترد ولا لأ.</p>
+<div class="seg new">
+ <div class="on"><b>🕶️ كمجهول</b><small>الرد يظهر تحت الفصل من غير اسمك</small></div>
+ <div><b>🙋 باسمي ظاهر</b><small>اسمك الأول يظهر مع السؤال</small></div>
+</div>
+<div class="ta">مثال: إيه اللي ساعدك تكمّل؟</div>
+<div class="prev new">هيظهر كده: <span>❓ سؤال من <b>عضو</b>: إيه اللي ساعدك تكمّل؟</span></div>
+<div class="btn">ابعت السؤال</div>
+</div></div>
+<p class="d" style="margin-top:8px">لو اختار «باسمي ظاهر»: <b>«❓ سؤال من أحمد: …»</b> واسمه يفتح ملفه. الاسم الأول بس، ومفيش أي وسيلة تواصل.</p>
+</div>
+
+<!-- 2) البطاقة -->
+<div class="blk">
+<h2>٢. «متصلة الآن» أوضح في البطاقة</h2>
+<p class="d">السطر بقى <b>كبسولة خضرا بنقطة نابضة</b> تحت الاسم على طول (كان السطر الرابع وباهت). «نشط النهارده» نفس الشكل بلون دهبي هادي. وفيه شريط صغير على الصورة نفسها كمان للمتصل الآن.</p>
+<div class="ph"><div class="top">وضع تجريبي — بيانات وهمية للعرض فقط</div>
+<div class="card"><div class="ct">
+ <div class="pic"><div><span class="onpic new">● متصلة الآن</span>“<br>أحب القراءة والعائلة، وأبحث عن شريك جاد…</div></div>
+ <div class="inf">
+  <div class="nm">سلمى <small>27</small> <span class="ver">✔</span><span class="heart">♡</span></div>
+  <div class="live new"><i></i>متصلة الآن</div>
+  <div style="margin-top:5px">EG مصرية · 🏠 SA الرياض</div>
+  <div class="chips"><span>🎓 جامعي</span><span>💼 طبيبة</span><span>💍 عزباء</span></div>
+  <div style="margin-top:5px">👑 عضوة مميزة</div>
+  <div class="dash"></div>
+  <div class="tabs"><span>📄 بياناتها</span><span>💭 شخصيتها</span><span>📖 قصتها</span></div>
+ </div></div>
+ <div class="acts"><div class="med">💍 وساطة سند</div><div class="chat">💬 راسلها الآن</div></div>
+</div>
+<div class="card"><div class="ct">
+ <div class="pic" style="border-color:#C9A24BAA"><div>“<br>أقدّر الاستقرار والطموح…</div></div>
+ <div class="inf">
+  <div class="nm">ليان <small>24</small><span class="heart">♡</span></div>
+  <div class="live" style="background:#FBF3E2;color:#9A7431;border-color:#E3C98A"><i style="background:#C9A24B;box-shadow:none"></i>نشطة النهارده</div>
+  <div style="margin-top:5px">SA سعودية · 🏠 SA جدة</div>
+  <div class="chips"><span>🎓 دراسات عليا</span><span>🕌 ملتزمة</span><span>💍 عزباء</span></div>
+  <div class="dash" style="margin-top:22px"></div>
+  <div class="tabs"><span>📄 بياناتها</span><span>💭 شخصيتها</span><span>📖 قصتها</span></div>
+ </div></div>
+ <div class="acts"><div class="med">💍 وساطة سند</div><div class="chat" style="background:#0A2A22">💬 راسلها</div></div>
+</div>
+</div></div>
+
+<!-- 3) الرئيسية -->
+<div class="blk">
+<h2>٣. «مجتمع سند» جوه الرئيسية</h2>
+<p class="d">قسم جديد في الرئيسية بعد «التطابق الذكي». فيه قصص اليوم، وسؤال اليوم بزرار «أجب»، وآخر منشورين، وزرار «افتح المجتمع كله». نشر منشور جديد وفلاتر المجتمع لسه جوه شاشة المجتمع.</p>
+<div class="ph"><div class="top">وضع تجريبي — بيانات وهمية للعرض فقط</div>
+<div class="hdr"><b>خطوة جادة نحو بيتك وأسرتك</b><br>أهلًا بك في سند</div>
+<div class="sec"><b>التطابق الذكي</b><a>الكل ›</a></div>
+<div style="margin:0 14px;height:46px;border-radius:12px;background:#0F3B30;opacity:.85"></div>
+<div class="new" style="margin:8px 4px;padding-bottom:6px">
+<div class="sec"><b>مجتمع سند <span class="tag">جديد هنا</span></b><a>افتح المجتمع ›</a></div>
+<div class="stories"><div class="st"><div class="add">+</div>أضف قصة</div><div class="st"><div>س</div>سلمى</div><div class="st"><div>ف</div>فيصل</div><div class="st"><div>ل</div>ليان</div></div>
+<div class="q"><small>✨ سؤال اليوم</small><b>ما الذي يجعل الزواج ناجحًا برأيك؟</b><span>أجب</span> <span style="border:0;color:#CFC6B0">137 إجابة</span></div>
+<div class="post"><div class="who"><i></i>فيصل <small>· مقال · منذ ساعة</small></div>الاحترام قبل الحب… لما الاتنين يحترموا بعض، كل حاجة تهون.<div class="re">♡ 24 · 💬 6</div></div>
+<div class="open">💬 افتح المجتمع كله</div>
+</div>
+<div class="nav"><div class="act"><span>🏠</span>الرئيسية</div><div><span>🗺️</span>الخريطة</div><div class="ctr"><span>🔍</span>بحث</div><div><span>💬</span>محادثة</div><div><span>👤</span>حسابي</div></div>
+</div></div>
+
+<!-- 4) الشريط -->
+<div class="blk">
+<h2>٤. «الخريطة» مكان «المجتمع» تحت</h2>
+<p class="d">الشريط بقى: الرئيسية · <b>الخريطة</b> · بحث · محادثة · حسابي. الخريطة بتفتح على طول (نفس «القرب منك على الخريطة»). المجتمع بقى من الرئيسية، ومن أيقونة «مجتمع سند» اللي فوق.</p>
+<div class="ph"><div class="top">وضع تجريبي — بيانات وهمية للعرض فقط</div>
+<div class="mapbg"></div>
+<div class="maphdr">الخريطة<small>9 أعضاء قريبين · مواقع تقريبية (≈1 كم)</small></div>
+<div class="pin" style="top:190px;right:90px"></div><div class="pin" style="top:260px;right:200px"></div><div class="pin" style="top:330px;right:120px"></div><div class="pin" style="top:400px;right:250px"></div><div class="pin" style="top:470px;right:70px"></div>
+<div class="nav"><div><span>🏠</span>الرئيسية</div><div class="act new"><span>🗺️</span>الخريطة</div><div class="ctr"><span>🔍</span>بحث</div><div><span>💬</span>محادثة</div><div><span>👤</span>حسابي</div></div>
+</div>
+<div class="legend"><b>قبل:</b> الرئيسية · المجتمع · بحث · محادثة · حسابي<br><b>بعد:</b> الرئيسية · <b>الخريطة</b> · بحث · محادثة · حسابي<br>أيقونة «خريطة الأعضاء» اللي في أول الرئيسية بتتشال، لأن الخريطة بقت في الشريط، ومكانها بييجي «مجتمع سند».</div>
+</div>
+
+</div>
+</body></html>
