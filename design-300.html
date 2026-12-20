@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تصميم مقترح: رسائل صوتية مع المشرفات + فيديو العضو</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E7E1D3;font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:#08251F;padding:18px}
+h1{font-size:22px;margin:0 0 4px}h2.part{font-size:19px;margin:26px 0 4px;border-inline-start:5px solid #C9A24B;padding-inline-start:8px}
+.sub{color:#6B7A75;font-size:13px;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.blk{width:360px}.blk h3{font-size:15.5px;margin:0 0 4px}.blk p.d{font-size:12.5px;color:#4F5E59;margin:0 0 10px;line-height:1.7}
+.ph{width:360px;height:700px;background:#FAF7F0;border:9px solid #111;border-radius:34px;overflow:hidden;position:relative}
+.top{background:#C9A24B;color:#08251F;font-size:10px;text-align:center;padding:2px}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #E6E0D2;background:#FAF7F0}
+.bar b{font-size:15px}.bar small{display:block;color:#6B7A75;font-size:11px;font-weight:400}
+.av{width:34px;height:34px;border-radius:50%;background:#0F3B30;color:#E9D3A0;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.msgs{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:78%;border-radius:16px;padding:8px 11px;font-size:12.5px;line-height:1.6}
+.in{align-self:flex-start;background:#fff;border:1px solid #E6E0D2}
+.out{align-self:flex-end;background:#0F3B30;color:#F6EBD0}
+.voice{display:flex;align-items:center;gap:8px;min-width:210px}
+.play{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.in .play{background:#0F3B30;color:#fff}.out .play{background:#E9D3A0;color:#0F3B30}
+.wave{flex:1;display:flex;align-items:center;gap:2px;height:26px}
+.wave i{display:block;width:3px;border-radius:2px}
+.in .wave i{background:#9FB5AC}.out .wave i{background:#C9A24B}
+.in .wave i.p{background:#0F3B30}
+.dur{font-size:10.5px;opacity:.8;direction:ltr;unicode-bidi:isolate}
+.meta{font-size:10px;opacity:.7;margin-top:2px}
+.inp{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E6E0D2;padding:9px 10px;display:flex;gap:8px;align-items:center}
+.field{flex:1;border:1.5px solid #E6E0D2;border-radius:22px;padding:9px 12px;color:#9AA39F;font-size:13px}
+.mic{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#E9D3A0,#C9A24B);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.send{width:44px;height:44px;border-radius:50%;background:#0F3B30;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.rec{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E6E0D2;padding:12px}
+.rec .t{display:flex;align-items:center;gap:8px;font-weight:900}
+.rec .t i{width:11px;height:11px;border-radius:50%;background:#D64545;box-shadow:0 0 0 4px #D6454533}
+.rec .w{display:flex;gap:2px;align-items:center;height:34px;margin:8px 0}
+.rec .w i{display:block;width:3px;background:#C9A24B;border-radius:2px}
+.rec .acts{display:flex;gap:8px}
+.rec .acts div{flex:1;text-align:center;border-radius:13px;padding:10px;font-weight:900;font-size:13px}
+.lock{margin:10px 12px;background:#FFF7E6;border:1px solid #E3C98A;border-radius:12px;padding:8px 10px;font-size:11.5px;color:#7A5B21;line-height:1.6}
+.new{outline:2.5px dashed #E07A5F;outline-offset:3px;border-radius:12px}
+.tag{display:inline-block;background:#E07A5F;color:#fff;border-radius:6px;font-size:10px;padding:1px 6px;font-weight:800}
+/* profile */
+.pc{margin:10px;background:linear-gradient(135deg,#FFFDF8,#F7EADF);border:1px solid #E3C98A;border-radius:18px;padding:12px}
+.pc .h{display:flex;gap:10px;align-items:center}
+.pc .ph2{width:62px;height:62px;border-radius:50%;background:#6E4F45;border:2px solid #C9A24B;flex:none}
+.pc b{font-size:16px}.pc small{display:block;color:#6B7A75;font-size:11.5px}
+.btns{display:flex;gap:8px;margin-top:10px}.btns div{flex:1;text-align:center;border-radius:12px;padding:8px;font-weight:800;font-size:12.5px}
+.vid{margin:10px;border-radius:18px;overflow:hidden;position:relative;height:190px;background:linear-gradient(160deg,#3B5A51,#0F3B30 60%,#08251F)}
+.vid .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vid .pl span{width:58px;height:58px;border-radius:50%;background:#ffffffd9;display:flex;align-items:center;justify-content:center;font-size:22px;color:#0F3B30}
+.vid .cap{position:absolute;bottom:0;left:0;right:0;padding:8px 12px;background:linear-gradient(transparent,#000a);color:#fff;font-size:12px;display:flex;justify-content:space-between;align-items:flex-end}
+.vid .cap b{font-size:13px}
+.vid .badge{position:absolute;top:9px;right:10px;background:#C9A24B;color:#08251F;border-radius:99px;font-size:10.5px;font-weight:900;padding:2px 9px}
+.vid.locked{background:linear-gradient(160deg,#7d8f89,#4b5f58);filter:saturate(.6)}
+.vid.locked .blur{position:absolute;inset:0;backdrop-filter:blur(8px);background:#0F3B3066;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F6EBD0;text-align:center;font-size:12.5px;line-height:1.7;padding:16px}
+.vid.locked .blur b{font-size:14.5px}
+.tabs{display:flex;justify-content:space-around;border-bottom:1px solid #E6E0D2;margin-top:4px;font-size:13px;font-weight:800;color:#6B7A75}
+.tabs div{padding:9px 4px}.tabs .a{color:#0F3B30;border-bottom:3px solid #C9A24B}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px}
+.grid div{background:#fff;border:1px solid #E6E0D2;border-radius:12px;padding:8px;font-size:11px;color:#6B7A75}
+.grid div b{display:block;color:#08251F;font-size:13px}
+.up{margin:12px;background:#fff;border:1px solid #E6E0D2;border-radius:16px;padding:12px;font-size:12.5px;line-height:1.7}
+.up h4{margin:0 0 6px;font-size:15px}
+.up ul{margin:4px 0;padding-inline-start:18px;color:#4F5E59}
+.seg{display:flex;gap:6px;margin:8px 0}.seg div{flex:1;border:1.5px solid #E6E0D2;border-radius:12px;padding:7px 5px;text-align:center;font-size:11.5px;font-weight:800}
+.seg .on{border-color:#0F3B30;background:#EEF5F1}
+.big{margin:12px;text-align:center;border-radius:14px;padding:12px;font-weight:900}
+.state{margin:0 12px;background:#E5F3EC;border:1px solid #9FD2B8;color:#1E7A52;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:800}
+.legend{font-size:12px;color:#4F5E59;line-height:1.85;background:#fff;border-radius:14px;padding:12px 14px;margin-top:12px}
+</style></head>
+<body>
+<h1>تصميم مقترح: رسائل صوتية مع المشرفات + فيديو العضو (قبل التنفيذ)</h1>
+<p class="sub">بيانات وهمية. اللي عليه إطار برتقالي متقطع هو الجديد. مفيش أي كود اتغير لسه.</p>
+
+<h2 class="part">أولًا: الرسائل الصوتية (بين العضو والمشرفة بس)</h2>
+<div class="row">
+
+<div class="blk"><h3>١. محادثة «مشرفة حسابك»: زرار ميكروفون</h3>
+<p class="d">في محادثة المشرفة بس، زرار 🎙️ دهبي جنب خانة الكتابة. الرسالة الصوتية بتظهر فقاعة فيها تشغيل وموجة صوت ومدتها، والمشرفة ترد بصوت أو كتابة.</p>
+<div class="ph"><div class="top">وضع تجريبي — بيانات وهمية للعرض فقط</div>
+<div class="bar"><span>→</span><div class="av">هـ</div><div><b>مشرفة حسابك في سَند</b><small>هويدا (تجريبي) · بترد عادةً خلال ساعات</small></div></div>
+<div class="msgs">
+ <div class="b in">أهلًا بيكِ في سند 🌿 أنا مشرفة حسابك. لو محتاجة أي مساعدة اكتبيلي أو ابعتي رسالة صوتية.</div>
+ <div class="b out new"><div class="voice"><span class="play">▶</span><span class="wave">
+  <i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:24px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:8px"></i><i style="height:14px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:6px"></i>
+ </span><span class="dur">0:42</span></div><div class="meta">10:14 ص ✓✓</div></div>
+ <div class="b in new"><div class="voice"><span class="play">❚❚</span><span class="wave">
+  <i class="p" style="height:9px"></i><i class="p" style="height:16px"></i><i class="p" style="height:22px"></i><i class="p" style="height:12px"></i><i class="p" style="height:19px"></i><i class="p" style="height:14px"></i><i style="height:8px"></i><i style="height:20px"></i><i style="height:23px"></i><i style="height:12px"></i><i style="height:7px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:18px"></i>
+ </span><span class="dur">0:12 / 1:05</span></div><div class="meta">هويدا · 10:31 ص</div></div>
+ <div class="b in">ولو حابة أبدأ لك وساطة، دوسي «اطلب وسيطًا من سند» فوق.</div>
+</div>
+<div class="inp"><div class="field">اكتبي رسالتك…</div><div class="mic new">🎙️</div></div>
+</div></div>
+
+<div class="blk"><h3>٢. وأنا بسجّل</h3>
+<p class="d">دوسة على 🎙️ بتبدأ التسجيل، ودوسة تانية بتوقفه، فمفيش داعي تفضل ضاغط. بعدها تقدر تسمع التسجيل قبل ما تبعته، أو تمسحه. أقصى مدة دقيقتين، وفيه عداد بيظهر الوقت.</p>
+<div class="ph"><div class="top">وضع تجريبي — بيانات وهمية للعرض فقط</div>
+<div class="bar"><span>→</span><div class="av">هـ</div><div><b>مشرفة حسابك في سَند</b><small>هويدا (تجريبي)</small></div></div>
+<div class="msgs"><div class="b in">أهلًا بيكِ في سند 🌿 أنا مشرفة حسابك…</div></div>
+<div class="rec new">
+ <div class="t"><i></i>بيسجّل… <span style="margin-inline-start:auto;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate">0:23 / 2:00</span></div>
+ <div class="w"><i style="height:10px"></i><i style="height:22px"></i><i style="height:30px"></i><i style="height:16px"></i><i style="height:26px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:32px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:24px"></i><i style="height:28px"></i><i style="height:14px"></i><i style="height:21px"></i><i style="height:11px"></i><i style="height:25px"></i><i style="height:17px"></i><i style="height:8px"></i><i style="height:19px"></i><i style="height:27px"></i><i style="height:13px"></i><i style="height:6px"></i></div>
+ <div class="acts"><div style="border:1.5px solid #D64545;color:#D64545">🗑️ امسح</div><div style="border:1.5px solid #0F3B30">⏹ وقّف واسمع</div><div style="background:#0F3B30;color:#fff">➤ ابعت</div></div>
+ <div style="font-size:11px;color:#6B7A75;margin-top:8px;line-height:1.6">🔒 الصوت بيوصل لمشرفة حسابك بس، ومش بيتشارك مع أي عضو.</div>
+</div>
+</div></div>
+
+<div class="blk"><h3>٣. بين عضو وعضو: كتابة بس</h3>
+<p class="d">في محادثة عضو مع عضو مفيش زرار ميكروفون خالص، زي ما طلبت. أول مرة بس بيظهر سطر صغير بيوضح إن الصوت مع المشرفات بس.</p>
+<div class="ph"><div class="top">وضع تجريبي — بيانات وهمية للعرض فقط</div>
+<div class="bar"><span>→</span><div class="av">ف</div><div><b>فيصل (تجريبي)</b><small>متصل الآن</small></div></div>
+<div class="msgs">
+ <div class="b in">السلام عليكم، قرأت قصتك وعجبني فصل «نجاحاتي».</div>
+ <div class="b out">وعليكم السلام، شكرًا ليك 🌿</div>
+</div>
+<div class="lock new">🎙️ الرسائل الصوتية متاحة مع مشرفات سند بس، عشان خصوصيتك وأمانك. هنا المحادثة كتابة.</div>
+<div class="inp"><div class="field">اكتب رسالتك…</div><div class="send">➤</div></div>
+</div>
+<div class="legend"><b>القواعد المقترحة:</b><br>• الصوت متاح في محادثة العضو مع مشرفته بس، ومحادثة المشرفة مع العضو.<br>• أقصى مدة دقيقتين للرسالة.<br>• الملف بيتحفظ في مكان خاص، ومحدش يسمعه غير الطرفين. المالك يسمعه بس لو فيه شكوى.<br>• بيتمسح تلقائي بعد 90 يوم.<br>• في نسخة المعاينة: تسجيل تجريبي من غير رفع حقيقي.</div>
+</div>
+</div>
+
+<h2 class="part">ثانيًا: فيديو العضو في البروفايل</h2>
+<div class="row">
+
+<div class="blk"><h3>٤. البروفايل: الفيديو تحت الاسم وقبل التبويبات</h3>
+<p class="d">«فيديو تعريفي» بعرض الشاشة، تحت كارت الاسم والأزرار وفوق «بياناته · أفكاره وشخصيته · قصة حياته». مدته لحد 60 ثانية، ودوسة عليه بتشغّله على الشاشة كلها.</p>
+<div class="ph"><div class="top">وضع تجريبي — بيانات وهمية للعرض فقط</div>
+<div class="bar"><span>→</span><b style="flex:1">فيصل (تجريبي)</b><span style="background:#E9D3A0;border-radius:10px;padding:3px 9px;font-size:11px;font-weight:800">مشاركة</span></div>
+<div class="pc" style="background:linear-gradient(135deg,#103B31,#051A16);color:#F6EBD0;border-color:#7A6331"><div class="h"><div class="ph2" style="background:#0F3B30"></div><div><b>فيصل (تجريبي)، 30 ✔</b><small style="color:#CFC6B0">الرياض · ● متصل الآن</small></div></div>
+<div class="btns"><div style="background:#E9D3A0;color:#08251F">♡ أبدي إعجابي</div><div style="border:1px solid #C9A24B">💬 دردشة</div></div></div>
+<div class="vid new"><span class="badge">🎬 فيديو تعريفي</span><div class="pl"><span>▶</span></div>
+<div class="cap"><div><b>«أنا فيصل، مهندس من الرياض…»</b><br>👁 124 مشاهدة</div><span>0:48</span></div></div>
+<div class="tabs"><div class="a">بياناته</div><div>أفكاره وشخصيته</div><div>قصة حياته 📖</div></div>
+<div class="grid"><div>العمر<b>30</b></div><div>الطول<b>178 سم</b></div><div>التعليم<b>جامعي</b></div><div>الوظيفة<b>مهندس</b></div></div>
+</div></div>
+
+<div class="blk"><h3>٥. لو الفيديو «بعد الموافقة المبدئية»</h3>
+<p class="d">صاحب الفيديو بيختار مين يشوفه، زي فصول القصة بالظبط: الكل، أو بعد الموافقة المبدئية، أو لنفسه بس. اللي لسه مايقدرش يشوفه بيظهرله كارت ضبابي فيه قفل، من غير أي لقطة من الفيديو.</p>
+<div class="ph"><div class="top">وضع تجريبي — بيانات وهمية للعرض فقط</div>
+<div class="bar"><span>→</span><b style="flex:1">سلمى (تجريبي)</b></div>
+<div class="pc"><div class="h"><div class="ph2"></div><div><b>سلمى (تجريبي)، 27 ✔</b><small>الرياض · ● متصلة الآن</small></div></div>
+<div class="btns"><div style="background:#0B2A22;color:#fff">♡ أبدي إعجابي</div><div style="border:1px solid #C9A24B">💬 دردشة</div></div></div>
+<div class="vid locked new"><div class="blur"><span style="font-size:26px">🔒</span><b>عندها فيديو تعريفي</b>بيظهر بعد الموافقة المبدئية:<br>إعجاب متبادل أو موافقة الطرفين في الوساطة</div></div>
+<div class="tabs"><div class="a">بياناتها</div><div>أفكارها وشخصيتها</div><div>قصة حياتها 📖</div></div>
+<div class="grid"><div>العمر<b>27</b></div><div>الطول<b>168 سم</b></div><div>التعليم<b>جامعي</b></div><div>الوظيفة<b>طبيبة</b></div></div>
+</div></div>
+
+<div class="blk"><h3>٦. «فيديو تعريفي» من ملفي</h3>
+<p class="d">من «حسابي» تختار «فيديو تعريفي»: تصوّر أو ترفع فيديو لحد 60 ثانية، وتختار مين يشوفه. الفيديو بيظهر بعد مراجعة مشرفة سند، زي توثيق الهوية.</p>
+<div class="ph"><div class="top">وضع تجريبي — بيانات وهمية للعرض فقط</div>
+<div class="bar"><span>→</span><b>فيديو تعريفي</b></div>
+<div class="up new"><h4>🎬 عرّف بنفسك في دقيقة</h4>
+<ul><li>اتكلم عن نفسك، شغلك، وبتدوّر على إيه.</li><li>ممنوع أرقام أو حسابات تواصل أو عناوين.</li><li>لبس محتشم ومكان هادي.</li></ul>
+<div style="font-weight:800;margin-top:6px">مين يشوفه؟</div>
+<div class="seg"><div>👥 الكل</div><div class="on">🤝 بعد الموافقة المبدئية</div><div>🔒 أنا بس</div></div>
+</div>
+<div class="vid" style="margin:0 12px;height:150px"><span class="badge">معاينة</span><div class="pl"><span>▶</span></div><div class="cap"><b>فيديو جديد</b><span>0:52</span></div></div>
+<div class="state new" style="margin-top:10px">⏳ مستني مراجعة المشرفة، وبيظهر على ملفك أول ما يتقبل.</div>
+<div class="big" style="background:#0B2A22;color:#fff">🎥 صوّر فيديو جديد</div>
+<div class="big" style="border:1.5px solid #0B2A22;margin-top:-4px">📁 اختار من المعرض</div>
+</div>
+<div class="legend"><b>القواعد المقترحة:</b><br>• فيديو واحد لكل عضو، مدته لحد 60 ثانية.<br>• الافتراضي للعروسة «بعد الموافقة المبدئية»، وللعريس «الكل». الاتنين يقدروا يغيّروه.<br>• مفيش تنزيل ولا مشاركة للفيديو، وزرار «إبلاغ» تحته.<br>• المشرفة بتراجعه قبل ما يظهر.<br>• في نسخة المعاينة: فيديو تجريبي.</div>
+</div>
+</div>
+</body></html>
